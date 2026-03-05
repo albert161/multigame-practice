@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>אורי ומסיבת הכפל</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Rubik+Doodle+Shadow&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-shape shape-one"></div>
+    <div class="background-shape shape-two"></div>
+
+    <main class="app-shell">
+      <section class="hero-card">
+        <p class="eyebrow">משחק תרגול כיפי לאורי</p>
+        <h1>אורי ומסיבת הכפל</h1>
+        <p class="subtitle">
+          עונים נכון, אוספים כוכבים, שומרים רצף הצלחות ומתקדמים שלב אחרי שלב.
+        </p>
+
+        <div class="hero-grid">
+          <div class="stats-panel">
+            <div class="stat-box">
+              <span class="stat-label">כוכבים</span>
+              <strong id="starsValue">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">רצף</span>
+              <strong id="streakValue">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">נקודות</span>
+              <strong id="scoreValue">0</strong>
+            </div>
+          </div>
+
+          <div class="coach-panel">
+            <div class="coach-bubble" id="coachBubble">
+              אורי, מתחילים בקטן ומנצחים בגדול.
+            </div>
+            <div class="progress-block">
+              <div class="progress-header">
+                <span>מטרת היום</span>
+                <span id="goalText">0 / 10 תשובות נכונות</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="goalFill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-layout">
+        <aside class="side-card">
+          <h2>בחרי מסלול</h2>
+          <div class="chip-group" id="packSelector" role="group" aria-label="בחירת מסלול">
+            <button class="chip active" data-pack="easy">קליל 1-5</button>
+            <button class="chip" data-pack="classic">כל הלוח</button>
+            <button class="chip" data-pack="focus6">פוקוס 6-9</button>
+            <button class="chip" data-pack="champion">אלופה 10-12</button>
+          </div>
+
+          <h2>מדבקות שהרווחת</h2>
+          <div class="badge-list" id="badgeList"></div>
+
+          <button class="secondary-btn" id="resetProgressBtn" type="button">
+            איפוס התקדמות
+          </button>
+        </aside>
+
+        <section class="play-card">
+          <div class="round-label" id="roundLabel">שאלה חדשה מחכה לך</div>
+          <div class="question-card">
+            <p class="question-title">מה התשובה?</p>
+            <div class="question-text" id="questionText">2 × 3</div>
+          </div>
+
+          <div class="answers-grid" id="answersGrid" aria-live="polite"></div>
+
+          <div class="feedback-panel">
+            <p class="feedback-text" id="feedbackText">
+              לחצי על התשובה הנכונה כדי להתחיל.
+            </p>
+            <button class="primary-btn" id="nextQuestionBtn" type="button">
+              שאלה אחרת
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
